@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model reviews {
+  id        String
+  title     String
+  author    String
+  price     Int
+  publisher String
+  published String
+  image     String?
+  read      DateTime @default(now())
+  memo      String?
+  user_id   String
+
+  @@id([id, user_id])
+}
